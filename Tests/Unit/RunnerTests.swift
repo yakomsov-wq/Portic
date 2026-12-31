@@ -120,12 +120,22 @@ final class RunnerTests: AppTestCase {
 
         // WebKit потерял хранилище целиком: возвращаем всё из файла.
         opened = []
-        try await wait("удаление хранилища", seconds: 20) {
-            (try? await WKWebsiteDataStore.remove(forIdentifier: FileHash.uuid(from: "level"))) != nil
-        }
+        await HTML5Runner.eraseStorage(of: "level")
         let (_, again) = try await open(id: "level", html: "<!doctype html><script>window.seen = localStorage.getItem('level')</script>")
         let level = try await js(again, "return window.seen")
         XCTAssertEqual(level, "7", "игра видит сохранение с первой строчки своего кода")
+    }
+
+    func testRemovedSavesDoNotComeBack() async throws {
+        let (first, web) = try await open(id: "erased")
+        _ = try await js(web, "localStorage.setItem('level', '7'); return 1")
+        await first.stop()
+        opened = []
+        saves.remove("erased")
+        await HTML5Runner.eraseStorage(of: "erased")
+        let (_, again) = try await open(id: "erased")
+        let level = try await js(again, "return String(localStorage.getItem('level'))")
+        XCTAssertEqual(level, "null")
     }
 
     func testSaveIsWrittenWhilePlaying() async throws {

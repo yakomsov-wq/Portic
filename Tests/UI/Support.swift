@@ -44,9 +44,13 @@ class PorticUITestCase: XCTestCase {
     func exitGame() {
         let exit = element("exit-game")
         XCTAssertTrue(exit.waitForExistence(timeout: 10))
-        if exit.label != "Выйти из игры" { exit.tap() }
-        exit.tap()
-        XCTAssertTrue(exit.waitForNonExistence(timeout: 10), "Не получилось выйти из игры")
+        for _ in 0..<5 {
+            guard exit.exists else { return }
+            exit.tap()
+            // Кнопка могла свернуться ровно под пальцем. Следующее касание должно успеть, пока она развёрнута.
+            Thread.sleep(forTimeInterval: 1)
+        }
+        XCTAssertTrue(exit.waitForNonExistence(timeout: 5), "Не получилось выйти из игры")
     }
 
     func shot(_ name: String, settle: TimeInterval = 1.2) {

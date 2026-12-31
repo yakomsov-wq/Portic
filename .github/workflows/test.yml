@@ -1,0 +1,52 @@
+name: Test
+
+on:
+  workflow_call:
+    inputs:
+      runner: { type: string, required: true }
+      device: { type: string, required: true }
+      os: { type: string, required: true }
+      slug: { type: string, required: true }
+      xcode: { type: string, default: "" }
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: iOS ${{ inputs.os }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - if: inputs.xcode
+        run: echo "DEVELOPER_DIR=${{ inputs.xcode }}" >> "$GITHUB_ENV"
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Симулятор
+        run: |
+          xcodebuild -version
+          udid=$(xcrun simctl list devices available -j | python3 scripts/pick_simulator.py '${{ inputs.device }}' '${{ inputs.os }}')
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+      - name: Тестовый сервер
+        run: |
+          nohup python3 scripts/test_server.py > server.log 2>&1 &
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8765/catalog.json
+      - name: Тесты
+        run: |
+          set -o pipefail
+          xcodebuild test -project Portic.xcodeproj -scheme Portic -destination "id=$UDID" -derivedDataPath build/dd \
+            -resultBundlePath build/Tests.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
+            | tee test.log | grep -E "error:|Test Case.*(passed|failed)|Executed|TEST|✔|✘" || { tail -60 test.log; exit 1; }
+      - name: Скриншоты
+        if: always()
+        run: python3 scripts/export_screenshots.py build/Tests.xcresult screenshots ${{ inputs.slug }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "screenshots-${{ inputs.slug }}", path: screenshots }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: "logs-${{ inputs.slug }}", path: "test.log\nserver.log" }

@@ -1,7 +1,6 @@
 import Observation
 import PorticCore
 import SwiftUI
-import WebKit
 
 /// Состояние приложения: каталог, установленные игры, история и загрузки.
 @MainActor @Observable
@@ -158,7 +157,7 @@ final class AppModel {
             saves.remove(id)
             history.forget(id)
             Storage.write(history, to: historyURL)
-            try? await WKWebsiteDataStore.remove(forIdentifier: FileHash.uuid(from: id))
+            await HTML5Runner.eraseStorage(of: id)
         }
         refreshInstalled()
     }

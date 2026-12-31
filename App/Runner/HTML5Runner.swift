@@ -90,6 +90,14 @@ final class HTML5Runner: NSObject, GameRunner {
         self.webView = nil
     }
 
+    /// Стирает всё, что WebKit хранит для игры. Без этого удалённое сохранение вернулось бы из localStorage.
+    static func eraseStorage(of id: String) async {
+        let store = FileHash.uuid(from: id)
+        await WKWebsiteDataStore(forIdentifier: store).removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast)
+        // Саму пустую папку WebKit отдаёт не сразу после закрытия игры. Если она останется, это не страшно.
+        try? await WKWebsiteDataStore.remove(forIdentifier: store)
+    }
+
     // MARK: Настройка
 
     private func makeWebView() async throws -> WKWebView {
