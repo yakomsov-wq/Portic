@@ -126,12 +126,13 @@ private struct CompactLibrary: View {
                 .frame(height: height)
                 .overlay {
                     LinearGradient(stops: [.init(color: .black.opacity(0.25), location: 0), .init(color: .clear, location: 0.22),
-                                           .init(color: .clear, location: 0.5), .init(color: .black.opacity(0.55), location: 0.8),
-                                           .init(color: .black, location: 1)], startPoint: .top, endPoint: .bottom)
+                                           .init(color: .clear, location: 0.42), .init(color: .black.opacity(0.5), location: 0.68),
+                                           .init(color: .black.opacity(0.8), location: 0.86), .init(color: .black, location: 1)], startPoint: .top, endPoint: .bottom)
                 }
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(last.game.title), подробнее")
+        .accessibilityIdentifier("last-game")
         .overlay(alignment: .top) {
             ScreenHeader(title: "Мои игры") { SettingsButton() }.padding(.top, topInset)
         }
@@ -139,7 +140,6 @@ private struct CompactLibrary: View {
             HStack(alignment: .center, spacing: 16) {
                 VStack(alignment: .leading, spacing: 5) {
                     Text(last.game.title).font(44, .bold, relativeTo: .largeTitle, limit: 60).lineLimit(2).minimumScaleFactor(0.6)
-                        .accessibilityIdentifier("last-game")
                     Text(Phrases.lastPlayed(model.history[last.id])).font(17).foregroundStyle(.white.opacity(0.75)).lineLimit(2)
                 }
                 .foregroundStyle(.white)

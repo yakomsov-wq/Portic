@@ -8,6 +8,8 @@ import SwiftUI
 struct GlassSurface<S: InsettableShape>: ViewModifier {
     let shape: S
     var interactive = false
+    /// Насколько затемнить стекло. Там, где на нём много текста, нужно больше.
+    var dim = 0.12
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorSchemeContrast) private var contrast
 
@@ -17,10 +19,10 @@ struct GlassSurface<S: InsettableShape>: ViewModifier {
                 .background(Color(white: 0.12), in: shape)
                 .overlay(shape.strokeBorder(.white.opacity(contrast == .increased ? 0.8 : 0.35), lineWidth: 1))
         } else if #available(iOS 26.0, *) {
-            content.glassEffect(.regular.tint(.black.opacity(0.28)).interactive(interactive), in: shape)
+            content.glassEffect(.regular.tint(.black.opacity(dim)).interactive(interactive), in: shape)
         } else {
             content
-                .background(.black.opacity(0.18), in: shape)
+                .background(.black.opacity(dim), in: shape)
                 .background(.ultraThinMaterial, in: shape)
                 .overlay(shape.strokeBorder(
                     LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.14), .white.opacity(0.32)],
@@ -31,8 +33,8 @@ struct GlassSurface<S: InsettableShape>: ViewModifier {
 }
 
 extension View {
-    func glass<S: InsettableShape>(_ shape: S, interactive: Bool = false) -> some View {
-        modifier(GlassSurface(shape: shape, interactive: interactive))
+    func glass<S: InsettableShape>(_ shape: S, interactive: Bool = false, dim: Double = 0.12) -> some View {
+        modifier(GlassSurface(shape: shape, interactive: interactive, dim: dim))
     }
 }
 

@@ -21,10 +21,10 @@ struct GameDetailScreen: View {
                         GamePanel(game: game, confirmsRemoval: $confirmsRemoval)
                             .frame(maxWidth: wide ? 480 : 560)
                     }
-                    .frame(maxWidth: .infinity, minHeight: height, alignment: wide ? .leading : .center)
                     .padding(.leading, sidebar)
                     .padding(.horizontal, wide ? 0 : 13)
-                    .safeAreaPadding(.bottom, wide ? 16 : 27)
+                    .padding(.bottom, wide ? WideRoot.sidebarMargin : 27)
+                    .frame(maxWidth: .infinity, minHeight: height, alignment: wide ? .leading : .center)
                 }
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize)
@@ -102,7 +102,7 @@ private struct GamePanel: View {
         .padding(22)
         .padding(.top, 4)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glass(RoundedRectangle(cornerRadius: 42, style: .continuous))
+        .glass(RoundedRectangle(cornerRadius: 42, style: .continuous), dim: 0.24)
         .accessibilityElement(children: .contain)
     }
 
@@ -115,12 +115,20 @@ private struct GamePanel: View {
                 source
             }
         } else {
-            Grid(alignment: .topLeading, horizontalSpacing: 20, verticalSpacing: 14) {
-                GridRow { ForEach(first, id: \.0) { fact($0.0, $0.1) } }
-                GridRow {
-                    ForEach(second, id: \.0) { fact($0.0, $0.1) }
-                    source
-                }
+            // Обычно каждое значение помещается в одну строку, как на макете. Длинные переносим.
+            ViewThatFits(in: .horizontal) {
+                factGrid(first, second, oneLine: true)
+                factGrid(first, second, oneLine: false)
+            }
+        }
+    }
+
+    private func factGrid(_ first: [(String, String)], _ second: [(String, String)], oneLine: Bool) -> some View {
+        Grid(alignment: .topLeading, horizontalSpacing: 20, verticalSpacing: 14) {
+            GridRow { ForEach(first, id: \.0) { fact($0.0, $0.1).fixedSize(horizontal: oneLine, vertical: false) } }
+            GridRow {
+                ForEach(second, id: \.0) { fact($0.0, $0.1).fixedSize(horizontal: oneLine, vertical: false) }
+                source
             }
         }
     }
@@ -215,18 +223,18 @@ private struct DownloadButton: View {
     var body: some View {
         HStack(spacing: 12) {
             Button(action: toggle) {
-                ZStack {
-                    label.foregroundStyle(.white)
-                    label.foregroundStyle(.black)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(.white)
-                        .mask(alignment: .leading) {
-                            GeometryReader { proxy in Rectangle().frame(width: proxy.size.width * fraction) }
-                        }
-                        .accessibilityHidden(true)
-                }
-                .frame(maxWidth: .infinity, minHeight: 57)
-                .background(.white.opacity(0.16))
+                label.foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 57)
+                    .background(.white.opacity(0.16))
+                    .overlay {
+                        // Та же подпись чёрным по белому, видна только на заполненной части.
+                        label.foregroundStyle(.black)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(.white)
+                            .mask(alignment: .leading) {
+                                GeometryReader { proxy in Rectangle().frame(width: proxy.size.width * fraction) }
+                            }
+                    }
                 .clipShape(Capsule())
                 .contentShape(Capsule())
             }

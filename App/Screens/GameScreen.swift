@@ -37,8 +37,8 @@ struct GameScreen: View {
         .interactiveDismissDisabled()
         .task { await launch() }
         .task(id: buttonExpanded) {
-            // Кнопка сама сворачивается через три секунды. С VoiceOver остаётся на виду.
-            guard buttonExpanded, !voiceOver, (try? await Task.sleep(for: .seconds(3))) != nil else { return }
+            // Кнопка сама сворачивается через четыре секунды. С VoiceOver остаётся на виду.
+            guard buttonExpanded, !voiceOver, (try? await Task.sleep(for: .seconds(4))) != nil else { return }
             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { buttonExpanded = false }
         }
         .onChange(of: phase) { _, phase in

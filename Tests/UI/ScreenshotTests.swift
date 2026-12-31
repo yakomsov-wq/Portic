@@ -22,7 +22,7 @@ final class ScreenshotTests: PorticUITestCase {
         tap("tab-downloads")
         shot("demo-04-downloads", settle: 3)
         tap("tab-library")
-        tap("card-lighthouse")
+        tap("last-game")
         tap("play")
         Thread.sleep(forTimeInterval: 2)
         exitGame()
@@ -81,6 +81,7 @@ final class ScreenshotTests: PorticUITestCase {
         goBack()
         openInCatalog("radius-raid")
         tap("play")
+        XCUIDevice.shared.orientation = .landscapeLeft
         shot("app-05-game-radius", settle: 5)
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         shot("app-06-game-radius-tap", settle: 2)

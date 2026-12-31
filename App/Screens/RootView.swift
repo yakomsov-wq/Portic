@@ -155,8 +155,8 @@ struct TabBar: View {
                 .frame(height: 130)
                 .allowsHitTesting(false)
         }
+        .frame(maxHeight: .infinity, alignment: .bottom)
         .ignoresSafeArea(edges: .bottom)
-        .ignoresSafeArea(.keyboard)
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isTabBar)
@@ -200,7 +200,9 @@ struct WideRoot: View {
             Sidebar()
                 .frame(width: Self.sidebarWidth)
                 .padding(.leading, Self.sidebarMargin)
-                .padding(.vertical, 16)
+                .padding(.top, 16)
+                .padding(.bottom, Self.sidebarMargin)
+                .ignoresSafeArea(.container, edges: .bottom)
         }
         .ignoresSafeArea(.keyboard)
     }

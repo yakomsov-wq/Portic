@@ -44,16 +44,24 @@ class PorticUITestCase: XCTestCase {
     func exitGame() {
         let exit = element("exit-game")
         XCTAssertTrue(exit.waitForExistence(timeout: 10))
-        for _ in 0..<3 where exit.exists {
-            exit.tap()
-            if exit.waitForNonExistence(timeout: 3) { return }
-        }
-        XCTAssertFalse(exit.exists, "Не получилось выйти из игры")
+        if exit.label != "Выйти из игры" { exit.tap() }
+        exit.tap()
+        XCTAssertTrue(exit.waitForNonExistence(timeout: 10), "Не получилось выйти из игры")
     }
 
     func shot(_ name: String, settle: TimeInterval = 1.2) {
         Thread.sleep(forTimeInterval: settle)
-        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        // Симулятор отдаёт кадр в ориентации экрана устройства, поворачиваем его как видит человек.
+        var image = XCUIScreen.main.screenshot().image
+        let sideways = XCUIDevice.shared.orientation.isLandscape
+        if sideways, let pixels = image.cgImage, pixels.height > pixels.width {
+            image = UIImage(cgImage: pixels, scale: 1, orientation: .left)
+        }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = image.scale
+        let size = image.size
+        let upright = UIGraphicsImageRenderer(size: size, format: format).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+        let attachment = XCTAttachment(image: upright, quality: .original)
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)

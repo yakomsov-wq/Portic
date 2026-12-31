@@ -113,17 +113,17 @@ final class RunnerTests: AppTestCase {
     }
 
     func testSaveSurvivesLossOfBrowserStorage() async throws {
-        let (first, web) = try await open(id: "saves")
+        let (first, web) = try await open(id: "level")
         _ = try await js(web, "localStorage.setItem('level', '7'); return 1")
         await first.stop()
-        XCTAssertEqual(saves.load("saves")?.items, #"{"level":"7"}"#)
+        XCTAssertEqual(saves.load("level")?.items, #"{"level":"7"}"#)
 
         // WebKit потерял хранилище целиком: возвращаем всё из файла.
         opened = []
         try await wait("удаление хранилища", seconds: 20) {
-            (try? await WKWebsiteDataStore.remove(forIdentifier: FileHash.uuid(from: "saves"))) != nil
+            (try? await WKWebsiteDataStore.remove(forIdentifier: FileHash.uuid(from: "level"))) != nil
         }
-        let (_, again) = try await open(id: "saves", html: "<!doctype html><script>window.seen = localStorage.getItem('level')</script>")
+        let (_, again) = try await open(id: "level", html: "<!doctype html><script>window.seen = localStorage.getItem('level')</script>")
         let level = try await js(again, "return window.seen")
         XCTAssertEqual(level, "7", "игра видит сохранение с первой строчки своего кода")
     }
