@@ -5,7 +5,9 @@
   "iconURL": "{raw}docs/icon.png",
   "website": "https://github.com/{repo}",
   "tintColor": "#000000",
-  "featuredApps": ["com.yakoms.portic"],
+  "featuredApps": [
+    "com.yakoms.portic"
+  ],
   "apps": [
     {
       "name": "Portic",
@@ -16,9 +18,41 @@
       "iconURL": "{raw}docs/icon.png",
       "tintColor": "#000000",
       "category": "games",
-      "screenshots": { "iphone": [], "ipad": [] },
+      "screenshots": {
+        "iphone": [
+          "{raw}docs/screenshots/iphone-1.jpg",
+          "{raw}docs/screenshots/iphone-2.jpg",
+          "{raw}docs/screenshots/iphone-3.jpg",
+          "{raw}docs/screenshots/iphone-4.jpg"
+        ],
+        "ipad": [
+          {
+            "imageURL": "{raw}docs/screenshots/ipad-1.jpg",
+            "width": 1600,
+            "height": 1103
+          },
+          {
+            "imageURL": "{raw}docs/screenshots/ipad-2.jpg",
+            "width": 1600,
+            "height": 1103
+          },
+          {
+            "imageURL": "{raw}docs/screenshots/ipad-3.jpg",
+            "width": 1600,
+            "height": 1103
+          },
+          {
+            "imageURL": "{raw}docs/screenshots/ipad-4.jpg",
+            "width": 1600,
+            "height": 1103
+          }
+        ]
+      },
       "versions": [],
-      "appPermissions": { "entitlements": [], "privacy": {} }
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
     }
   ],
   "news": []

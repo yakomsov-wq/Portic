@@ -2,6 +2,14 @@
 
 Лаунчер игр для iPhone и iPad. Игры скачиваются внутрь приложения и там же запускаются, даже без интернета. Ставится как IPA через Sideloadly или AltStore Classic. Нужна iOS 17 или новее, хватает бесплатного Apple ID.
 
+<p>
+  <img src="docs/screenshots/iphone-1.jpg" width="24%" alt="Мои игры на айфоне">
+  <img src="docs/screenshots/iphone-2.jpg" width="24%" alt="Страница игры">
+  <img src="docs/screenshots/iphone-3.jpg" width="24%" alt="Каталог">
+  <img src="docs/screenshots/iphone-4.jpg" width="24%" alt="Игра 2048">
+</p>
+<p><img src="docs/screenshots/ipad-1.jpg" alt="Мои игры на айпаде"></p>
+
 ## Установка
 
 **AltStore Classic.** Откройте [source.json](../../raw/main/source.json), скопируйте адрес страницы. В AltStore откройте «Sources», нажмите «+» и вставьте его. Файл появляется после первого релиза.
