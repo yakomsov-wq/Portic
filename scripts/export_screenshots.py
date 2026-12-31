@@ -10,7 +10,11 @@ with tempfile.TemporaryDirectory() as raw:
     for test in json.loads((Path(raw) / "manifest.json").read_text()):
         for item in test["attachments"]:
             name = item.get("suggestedHumanReadableName", item["exportedFileName"])
-            # Наши имена вида demo-01-detail, остальное служебные вложения Xcode.
+            # Наши имена вида demo-01-detail. Остальное Xcode снимает сам при ошибках, складываем отдельно.
             if match := re.match(r"((?:demo|app|big)-\d\d-[a-z0-9-]+?)_\d+_", name):
                 (Path(raw) / item["exportedFileName"]).rename(target / f"{prefix}-{match[1]}.png")
+            elif item.get("isAssociatedWithFailure") and Path(name).suffix in (".png", ".jpg", ".jpeg", ".txt"):
+                (target / "failures").mkdir(exist_ok=True)
+                label = re.sub(r"\W+", "-", test["testIdentifier"])
+                (Path(raw) / item["exportedFileName"]).rename(target / "failures" / f"{label}-{name.replace('/', '-')}")
 print(*sorted(p.name for p in target.iterdir()), sep="\n")

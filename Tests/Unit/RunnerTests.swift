@@ -1,4 +1,4 @@
-import PorticCore
+@testable import PorticCore
 import WebKit
 import XCTest
 @testable import Portic
