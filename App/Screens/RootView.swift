@@ -194,17 +194,17 @@ struct WideRoot: View {
     static let sidebarMargin: CGFloat = 16.5
 
     var body: some View {
-        ZStack(alignment: .leading) {
-            SectionStack {}
-                .environment(\.sidebarInset, Self.sidebarWidth + Self.sidebarMargin * 2)
-            Sidebar()
-                .frame(width: Self.sidebarWidth)
-                .padding(.leading, Self.sidebarMargin)
-                .padding(.top, 16)
-                .padding(.bottom, Self.sidebarMargin)
-                .ignoresSafeArea(.container, edges: .bottom)
-        }
-        .ignoresSafeArea(.keyboard)
+        SectionStack {}
+            .environment(\.sidebarInset, Self.sidebarWidth + Self.sidebarMargin * 2)
+            // Именно overlay: сайдбар держится за верх, и клавиатура его не сдвигает.
+            .overlay(alignment: .topLeading) {
+                Sidebar()
+                    .frame(width: Self.sidebarWidth)
+                    .padding(.leading, Self.sidebarMargin)
+                    .padding(.top, 16)
+                    .padding(.bottom, Self.sidebarMargin)
+                    .ignoresSafeArea(.all, edges: .bottom)
+            }
     }
 }
 

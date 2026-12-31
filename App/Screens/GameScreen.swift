@@ -16,6 +16,16 @@ struct GameScreen: View {
     @State private var playedFrom: Date?
     @State private var played: Double = 0
 
+    /// Сколько секунд кнопка выхода остаётся развёрнутой.
+    private static var exitDelay: Double {
+        #if DEBUG
+        // Тяжёлая игра на симуляторе в CI растягивает одно касание до десяти секунд, тесты просят подождать дольше.
+        let asked = UserDefaults.standard.double(forKey: "exitDelay")
+        if asked > 0 { return asked }
+        #endif
+        return 4
+    }
+
     private enum Status: Equatable { case loading, running, failed(String) }
 
     var body: some View {
@@ -38,7 +48,7 @@ struct GameScreen: View {
         .task { await launch() }
         .task(id: buttonExpanded) {
             // Кнопка сама сворачивается через четыре секунды. С VoiceOver остаётся на виду.
-            guard buttonExpanded, !voiceOver, (try? await Task.sleep(for: .seconds(4))) != nil else { return }
+            guard buttonExpanded, !voiceOver, (try? await Task.sleep(for: .seconds(Self.exitDelay))) != nil else { return }
             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { buttonExpanded = false }
         }
         .onChange(of: phase) { _, phase in

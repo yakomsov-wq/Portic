@@ -48,7 +48,7 @@ class PorticUITestCase: XCTestCase {
             guard exit.exists else { return }
             exit.tap()
             // Кнопка могла свернуться ровно под пальцем. Следующее касание должно успеть, пока она развёрнута.
-            Thread.sleep(forTimeInterval: 1)
+            if exit.waitForNonExistence(timeout: 1) { return }
         }
         XCTAssertTrue(exit.waitForNonExistence(timeout: 5), "Не получилось выйти из игры")
     }

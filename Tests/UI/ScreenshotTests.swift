@@ -3,7 +3,7 @@ import XCTest
 /// Скриншоты всех экранов. demo-* сравниваем с макетом, app-* идут в README и источник AltStore.
 final class ScreenshotTests: PorticUITestCase {
     func testDemoScreens() {
-        launch(catalog: "demo/catalog.json", reset: true)
+        launch(catalog: "demo/catalog.json", reset: true, extra: ["-exitDelay", "60"])
         XCTAssertTrue(button("open-catalog").waitForExistence(timeout: 20))
         shot("demo-00-empty")
         for id in ["balance", "gambit", "lighthouse"] {
@@ -32,9 +32,11 @@ final class ScreenshotTests: PorticUITestCase {
         tap("tab-search")
         let field = element("search-field")
         XCTAssertTrue(field.waitForExistence(timeout: 10))
+        let menuTop = element("tab-library").frame.minY
         field.tap()
         field.typeText("Дюны")
         shot("demo-07-search")
+        if isPad { XCTAssertEqual(element("tab-library").frame.minY, menuTop, accuracy: 1, "Клавиатура сдвинула сайдбар") }
         if isPad {
             tap("tab-settings")
             shot("demo-08-settings")
@@ -58,7 +60,8 @@ final class ScreenshotTests: PorticUITestCase {
     }
 
     func testRealGames() {
-        launch(catalog: "catalog.json", reset: true)
+        // Кнопку выхода, которая прячется сама, проверяет FullPathTests. Здесь она ждёт дольше.
+        launch(catalog: "catalog.json", reset: true, extra: ["-exitDelay", "60"])
         for id in ["radius-raid", "breaklock", "2048"] {
             install(id)
             goBack()

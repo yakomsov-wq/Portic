@@ -59,7 +59,6 @@ jobs:
   # Запасной вариант стекла на iOS 17–25. Релиз не держит: машин с macOS 15 у GitHub часто не хватает.
   test-older:
     name: Тесты, ${{ matrix.slug }}
-    if: github.ref_type != 'tag'
     strategy:
       fail-fast: false
       matrix:
