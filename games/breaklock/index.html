@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>BreakLock</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div style="display: none">
+      <div id="instructions-template">
+        <img class="introduction-demo" src="intro.svg" alt="" />
+        <p>#@description_game</p>
+        <table>
+          <tr><td style="width: 1.5em">&#9679;</td><td>#@description_white</td></tr>
+          <tr><td>&#9675;</td><td>#@description_black</td></tr>
+        </table>
+        <p>#@description_difficulty</p>
+        <p class="small">#@attribution</p>
+      </div>
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <symbol viewBox="0 0 128 128" id="icon-new_game">
+        <path
+          d="M111.5,120.5h-96c-4.418,0-8-3.582-8-8V16c0-3.236,1.949-6.153,4.938-7.391c2.991-1.237,6.432-0.554,8.718,1.734l48.5,48.5 c2.288,2.288,2.972,5.729,1.733,8.719S67.235,72.5,64,72.5H23.5v32h80v-80h-40c-4.418,0-8-3.582-8-8s3.582-8,8-8h48 c4.418,0,8,3.582,8,8v96C119.5,116.918,115.918,120.5,111.5,120.5z M23.5,56.5h21.187L23.5,35.313V56.5z"
+        />
+      </symbol>
+      <symbol viewBox="0 0 128 128" id="icon-back_home">
+        <path
+          d="M111.5,120.5h-96c-4.418,0-8-3.582-8-8V64c0-2.129,0.849-4.17,2.358-5.672l48.25-48C59.613,8.831,61.681,8.015,63.776,8 c2.123,0.007,4.157,0.858,5.652,2.365l47.875,48.25c1.907,1.922,2.639,4.569,2.196,7.047V112.5 C119.5,116.918,115.918,120.5,111.5,120.5z M23.5,104.5h80v-32h-40c-4.418,0-8-3.582-8-8s3.582-8,8-8h29.165L63.713,27.321 L23.5,67.326V104.5z"
+        />
+      </symbol>
+      <symbol viewBox="0 0 128 128" id="icon-solution">
+        <path
+          d="M15.5,120c-1.463,0-2.921-0.4-4.207-1.194C8.936,117.348,7.5,114.772,7.5,112V16c0-2.772,1.436-5.348,3.794-6.805 c2.359-1.458,5.304-1.591,7.784-0.35l96,48C117.788,58.2,119.5,60.97,119.5,64s-1.712,5.8-4.422,7.155l-96,48 C17.949,119.72,16.723,120,15.5,120z M23.5,28.944v70.111L93.611,64L23.5,28.944z"
+        />
+      </symbol>
+    </svg>
+    <script src="app.js"></script>
+  </body>
+</html>

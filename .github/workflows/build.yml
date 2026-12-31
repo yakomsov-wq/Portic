@@ -1,0 +1,120 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  games:
+    name: Каталог и архивы
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 scripts/pack_games.py --check
+
+  ipa:
+    name: Portic.ipa
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Сборка Release без подписи
+        run: |
+          set -o pipefail
+          version=()
+          if [ "$GITHUB_REF_TYPE" = tag ]; then version=(MARKETING_VERSION="${GITHUB_REF_NAME#v}"); fi
+          xcodebuild build -project Portic.xcodeproj -scheme Portic -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            PORTIC_REPOSITORY="$GITHUB_REPOSITORY" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${version[@]}" \
+            | tee build.log | grep -E "error:|warning:.*App/|BUILD" || { tail -50 build.log; exit 1; }
+      - name: Упаковка
+        run: scripts/make_ipa.sh build/dd/Build/Products/Release-iphoneos/Portic.app Portic.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: Portic.ipa, path: Portic.ipa, if-no-files-found: error }
+
+  test:
+    name: Тесты, ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: iPhone iOS 26, slug: iphone, runner: macos-26, device: iPhone 17 Pro, os: "26" }
+          - { name: iPad iOS 26, slug: ipad, runner: macos-26, device: "iPad Pro 11-inch (M5)", os: "26" }
+          - { name: iPhone iOS 18, slug: iphone18, runner: macos-15, device: iPhone 16 Pro, os: "18", xcode: /Applications/Xcode_26.3.app }
+          - { name: iPad iOS 18, slug: ipad18, runner: macos-15, device: "iPad Pro 11-inch (M4)", os: "18", xcode: /Applications/Xcode_26.3.app }
+    steps:
+      - uses: actions/checkout@v5
+      - if: matrix.xcode
+        run: echo "DEVELOPER_DIR=${{ matrix.xcode }}" >> "$GITHUB_ENV"
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Симулятор
+        run: |
+          xcodebuild -version
+          udid=$(xcrun simctl list devices available -j | python3 scripts/pick_simulator.py '${{ matrix.device }}' '${{ matrix.os }}')
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+      - name: Тестовый сервер
+        run: |
+          nohup python3 scripts/test_server.py > server.log 2>&1 &
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8765/catalog.json
+      - name: Тесты
+        run: |
+          set -o pipefail
+          xcodebuild test -project Portic.xcodeproj -scheme Portic -destination "id=$UDID" -derivedDataPath build/dd \
+            -resultBundlePath build/Tests.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
+            | tee test.log | grep -E "error:|Test Case.*(passed|failed)|Executed|TEST|✔|✘" || { tail -60 test.log; exit 1; }
+      - name: Скриншоты
+        if: always()
+        run: python3 scripts/export_screenshots.py build/Tests.xcresult screenshots ${{ matrix.slug }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "screenshots-${{ matrix.slug }}", path: screenshots }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: "logs-${{ matrix.slug }}", path: "test.log\nserver.log" }
+
+  release:
+    name: Релиз
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [games, ipa, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/download-artifact@v5
+        with: { name: Portic.ipa }
+      - name: Релиз на GitHub
+        run: |
+          notes="docs/releases/$GITHUB_REF_NAME.md"
+          gh release create "$GITHUB_REF_NAME" Portic.ipa --title "Portic ${GITHUB_REF_NAME#v}" --notes-file "$notes" --verify-tag
+      - name: source.json для AltStore
+        run: |
+          python3 scripts/update_source.py --ipa Portic.ipa --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME" \
+            --notes "$(cat "docs/releases/$GITHUB_REF_NAME.md")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source.json
+          git commit -m "AltStore: $GITHUB_REF_NAME"
+          git push origin main

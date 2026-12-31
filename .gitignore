@@ -1,0 +1,12 @@
+.DS_Store
+*.xcodeproj
+App/Info.plist
+.build/
+build/
+DerivedData/
+node_modules/
+games/breaklock/public/
+games/dist/*.tmp
+Core/Package.resolved
+__pycache__/
+*.ipa

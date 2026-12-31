@@ -1,0 +1,25 @@
+{
+  "name": "Portic",
+  "subtitle": "Лаунчер игр для iPhone и iPad",
+  "description": "Игры скачиваются внутрь приложения и там же запускаются, даже без интернета.",
+  "iconURL": "{raw}docs/icon.png",
+  "website": "https://github.com/{repo}",
+  "tintColor": "#000000",
+  "featuredApps": ["com.yakoms.portic"],
+  "apps": [
+    {
+      "name": "Portic",
+      "bundleIdentifier": "com.yakoms.portic",
+      "developerName": "Yakoms",
+      "subtitle": "Лаунчер игр для iPhone и iPad",
+      "localizedDescription": "Portic скачивает игры из открытого каталога и запускает их внутри приложения. Интернет нужен только для скачивания.\n\nВ каталоге для начала 2048, BreakLock и Radius Raid. Сохранения у каждой игры свои и не теряются при обновлении.",
+      "iconURL": "{raw}docs/icon.png",
+      "tintColor": "#000000",
+      "category": "games",
+      "screenshots": { "iphone": [], "ipad": [] },
+      "versions": [],
+      "appPermissions": { "entitlements": [], "privacy": {} }
+    }
+  ],
+  "news": []
+}

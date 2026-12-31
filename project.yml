@@ -1,0 +1,92 @@
+name: Portic
+options:
+  bundleIdPrefix: com.yakoms
+  deploymentTarget: { iOS: "17.0" }
+  developmentLanguage: ru
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Откуда брать каталог по умолчанию. В CI подставляется сам репозиторий.
+    PORTIC_REPOSITORY: yakoms/Portic
+    TARGETED_DEVICE_FAMILY: "1,2"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+packages:
+  PorticCore: { path: Core }
+
+targets:
+  Portic:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: PorticCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yakoms.portic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Portic
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [ru]
+        PorticRepository: $(PORTIC_REPOSITORY)
+        LSRequiresIPhoneOS: true
+        LSApplicationCategoryType: public.app-category.games
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: { UIColorName: LaunchBackground }
+        UIUserInterfaceStyle: Dark
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        UISupportedInterfaceOrientations:
+          [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad:
+          [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        CADisableMinimumFrameDurationOnPhone: true
+        GCSupportsControllerUserInteraction: true
+        GCSupportedGameControllers: [{ ProfileName: ExtendedGamepad }]
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+
+  PorticTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/Unit]
+    dependencies:
+      - target: Portic
+      - package: PorticCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yakoms.portic.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+  PorticUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/UI]
+    dependencies:
+      - target: Portic
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yakoms.portic.uitests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Portic:
+    build:
+      targets: { Portic: all }
+    run: { config: Debug }
+    test:
+      config: Debug
+      language: ru
+      region: RU
+      targets:
+        - package: PorticCore/PorticCoreTests
+        - PorticTests
+        - PorticUITests
+    archive: { config: Release }

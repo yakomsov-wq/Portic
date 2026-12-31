@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "games": [
+    {
+      "id": "2048",
+      "title": "2048",
+      "description": "Сдвигайте плитки и складывайте одинаковые числа, пока не соберёте 2048. Партия сохраняется сама.",
+      "author": "Gabriele Cirulli",
+      "license": "MIT",
+      "source": "https://github.com/gabrielecirulli/2048",
+      "engine": "html5",
+      "version": "1.0.0",
+      "controls": "Одним пальцем",
+      "orientation": "any",
+      "needsInternet": false,
+      "size": 11632,
+      "sha256": "466631bf1e4ee2c8250a340f9188222423e89d34f7f96e220786e846dbb17fdd",
+      "url": "games/dist/2048-1.0.0.zip",
+      "cover": "games/covers/2048.jpg?v=58619834",
+      "coverTall": "games/covers/2048-tall.jpg?v=9aab8502",
+      "coverWide": "games/covers/2048-wide.jpg?v=a0ddb39b"
+    },
+    {
+      "id": "breaklock",
+      "title": "BreakLock",
+      "description": "Подберите графический ключ к замку. После каждой попытки игра подсказывает, сколько точек угадано.",
+      "author": "maxwellito",
+      "license": "MIT",
+      "source": "https://github.com/maxwellito/breaklock",
+      "engine": "html5",
+      "version": "1.0.0",
+      "controls": "Одним пальцем",
+      "orientation": "any",
+      "needsInternet": false,
+      "size": 15631,
+      "sha256": "484c93c769fd3968e766990bc75dbf4d5b132e334b85244b3bb38975b5a63b89",
+      "url": "games/dist/breaklock-1.0.0.zip",
+      "cover": "games/covers/breaklock.jpg?v=e06e5bfe",
+      "coverTall": "games/covers/breaklock-tall.jpg?v=432be6a5",
+      "coverWide": "games/covers/breaklock-wide.jpg?v=14e3a543"
+    },
+    {
+      "id": "radius-raid",
+      "title": "Radius Raid",
+      "description": "Космический шутер: отбивайтесь от волн врагов и собирайте усиления. Левый палец двигает, правый стреляет. Игра на английском.",
+      "author": "Jack Rugile",
+      "license": "MIT",
+      "source": "https://github.com/jackrugile/radius-raid-js13k",
+      "engine": "html5",
+      "version": "1.0.0",
+      "controls": "Двумя пальцами или геймпад",
+      "orientation": "landscape",
+      "needsInternet": false,
+      "size": 33430,
+      "sha256": "aece1f624964f800305ff2b3ba0dac336ba5d4a195a0cbf18bada8925af20671",
+      "url": "games/dist/radius-raid-1.0.0.zip",
+      "cover": "games/covers/radius-raid.jpg?v=f7483910",
+      "coverTall": "games/covers/radius-raid-tall.jpg?v=b90fc205",
+      "coverWide": "games/covers/radius-raid-wide.jpg?v=f65471f3"
+    }
+  ]
+}

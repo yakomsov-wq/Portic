@@ -1,0 +1,66 @@
+// Правки под iPhone и iPad: безопасные зоны, крупные кнопки, без прокрутки страницы.
+@import './_variables.scss';
+
+html, body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.view,
+.summary.view .view-bloc:first-child {
+  padding-top: calc(env(safe-area-inset-top) + 3.5rem);
+}
+.view {
+  padding-left: max(env(safe-area-inset-left), 1.5rem);
+  padding-right: max(env(safe-area-inset-right), 1.5rem);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.summary.view { padding: 0; }
+
+.lock {
+  width: min(100%, 26rem);
+  max-width: 100%;
+  touch-action: none;
+}
+
+// Минимум 44 pt на каждый элемент, куда попадает палец
+.selectbox-item { min-height: 2.75rem; line-height: 2.25rem; }
+.selector-left, .selector-right { width: 2.75rem; }
+.action-btn { min-height: 3.25rem; padding: .25rem 2rem; }
+.extender-button { min-height: 2.75rem; }
+.summary-action-button { min-height: 3rem; }
+.status-bar { height: 2.75rem; }
+.status-bar-cancel { min-width: 6rem; text-align: start; }
+.small { font-size: .85rem; opacity: .7; }
+.menu-layout-form { width: 100%; margin: 0 auto; flex-grow: 0; }
+.game-layout-lock { flex-grow: 0; }
+
+@media (orientation: landscape), (min-width: 1024px) {
+  .lock { width: min(100%, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 6rem), 34rem); }
+}
+@media (min-width: 1024px) and (orientation: portrait) {
+  .view { flex-direction: column; padding-left: 3rem; padding-right: 3rem; }
+  .view-bloc + .view-bloc { margin-inline-start: 0; }
+  .view-bloc { flex-basis: auto; }
+  .menu-layout { justify-content: center; }
+  .menu-layout .view-bloc { flex-grow: 0; width: 100%; max-width: 34rem; }
+  .menu-layout-form { margin: 2rem auto 0; }
+  .game-layout-lock { align-self: stretch; margin: auto 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>2048</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <link href="style/main.css" rel="stylesheet">
+</head>
+<body>
+  <main class="container">
+    <header class="heading">
+      <h1 class="title">2048</h1>
+      <div class="scores">
+        <div class="score-box"><span aria-hidden="true">Счёт</span><b class="score-container" role="text">0</b></div>
+        <div class="score-box"><span aria-hidden="true">Рекорд</span><b class="best-container" role="text">0</b></div>
+      </div>
+    </header>
+
+    <div class="above-game">
+      <p class="game-intro">Соединяй одинаковые числа и&nbsp;собери <strong>2048</strong></p>
+      <button class="restart-button" type="button">Новая игра</button>
+    </div>
+
+    <div class="game-container">
+      <div class="game-message" aria-live="polite">
+        <p></p>
+        <div class="lower">
+          <button class="keep-playing-button" type="button">Продолжить</button>
+          <button class="retry-button" type="button">Ещё раз</button>
+        </div>
+      </div>
+      <div class="grid-container" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="tile-container"></div>
+    </div>
+
+    <p class="game-explanation">Проведи пальцем в&nbsp;любую сторону: все плитки сдвинутся, а&nbsp;одинаковые сложатся.</p>
+  </main>
+
+  <script src="js/input_manager.js"></script>
+  <script src="js/html_actuator.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/tile.js"></script>
+  <script src="js/local_storage_manager.js"></script>
+  <script src="js/game_manager.js"></script>
+  <script src="js/application.js"></script>
+</body>
+</html>

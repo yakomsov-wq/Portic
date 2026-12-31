@@ -1,0 +1,44 @@
+[
+  {
+    "id": "2048",
+    "folder": "2048",
+    "title": "2048",
+    "description": "Сдвигайте плитки и складывайте одинаковые числа, пока не соберёте 2048. Партия сохраняется сама.",
+    "author": "Gabriele Cirulli",
+    "license": "MIT",
+    "source": "https://github.com/gabrielecirulli/2048",
+    "engine": "html5",
+    "version": "1.0.0",
+    "controls": "Одним пальцем",
+    "orientation": "any",
+    "needsInternet": false
+  },
+  {
+    "id": "breaklock",
+    "folder": "breaklock/public",
+    "title": "BreakLock",
+    "description": "Подберите графический ключ к замку. После каждой попытки игра подсказывает, сколько точек угадано.",
+    "author": "maxwellito",
+    "license": "MIT",
+    "source": "https://github.com/maxwellito/breaklock",
+    "engine": "html5",
+    "version": "1.0.0",
+    "controls": "Одним пальцем",
+    "orientation": "any",
+    "needsInternet": false
+  },
+  {
+    "id": "radius-raid",
+    "folder": "radius-raid",
+    "title": "Radius Raid",
+    "description": "Космический шутер: отбивайтесь от волн врагов и собирайте усиления. Левый палец двигает, правый стреляет. Игра на английском.",
+    "author": "Jack Rugile",
+    "license": "MIT",
+    "source": "https://github.com/jackrugile/radius-raid-js13k",
+    "engine": "html5",
+    "version": "1.0.0",
+    "controls": "Двумя пальцами или геймпад",
+    "orientation": "landscape",
+    "needsInternet": false
+  }
+]

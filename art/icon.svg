@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232323"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcdcdc"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- портик: внешняя арка -->
+  <path d="M226 796V486a286 286 0 0 1 572 0v310" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="40" stroke-linecap="round"/>
+  <!-- проход -->
+  <path d="M312 816V486a200 200 0 0 1 400 0v330z" fill="url(#door)" stroke="url(#door)" stroke-width="24" stroke-linejoin="round"/>
+  <!-- запуск -->
+  <path d="M448 470v196l172-98z" fill="#000" stroke="#000" stroke-width="44" stroke-linejoin="round"/>
+</svg>
