@@ -1,0 +1,69 @@
+{
+  "name": "Portic",
+  "subtitle": "Лаунчер игр для iPhone и iPad",
+  "description": "Игры скачиваются внутрь приложения и там же запускаются, даже без интернета.",
+  "iconURL": "https://raw.githubusercontent.com/yakomsov-wq/Portic/main/docs/icon.png",
+  "website": "https://github.com/yakomsov-wq/Portic",
+  "tintColor": "#000000",
+  "featuredApps": [
+    "com.yakoms.portic"
+  ],
+  "apps": [
+    {
+      "name": "Portic",
+      "bundleIdentifier": "com.yakoms.portic",
+      "developerName": "Yakoms",
+      "subtitle": "Лаунчер игр для iPhone и iPad",
+      "localizedDescription": "Portic скачивает игры из открытого каталога и запускает их внутри приложения. Интернет нужен только для скачивания.\n\nВ каталоге для начала 2048, BreakLock и Radius Raid. Сохранения у каждой игры свои и не теряются при обновлении.",
+      "iconURL": "https://raw.githubusercontent.com/yakomsov-wq/Portic/main/docs/icon.png",
+      "tintColor": "#000000",
+      "category": "games",
+      "screenshots": {
+        "iphone": [
+          "https://raw.githubusercontent.com/yakomsov-wq/Portic/main/docs/screenshots/iphone-1.jpg",
+          "https://raw.githubusercontent.com/yakomsov-wq/Portic/main/docs/screenshots/iphone-2.jpg",
+          "https://raw.githubusercontent.com/yakomsov-wq/Portic/main/docs/screenshots/iphone-3.jpg",
+          "https://raw.githubusercontent.com/yakomsov-wq/Portic/main/docs/screenshots/iphone-4.jpg"
+        ],
+        "ipad": [
+          {
+            "imageURL": "https://raw.githubusercontent.com/yakomsov-wq/Portic/main/docs/screenshots/ipad-1.jpg",
+            "width": 1600,
+            "height": 1103
+          },
+          {
+            "imageURL": "https://raw.githubusercontent.com/yakomsov-wq/Portic/main/docs/screenshots/ipad-2.jpg",
+            "width": 1600,
+            "height": 1103
+          },
+          {
+            "imageURL": "https://raw.githubusercontent.com/yakomsov-wq/Portic/main/docs/screenshots/ipad-3.jpg",
+            "width": 1600,
+            "height": 1103
+          },
+          {
+            "imageURL": "https://raw.githubusercontent.com/yakomsov-wq/Portic/main/docs/screenshots/ipad-4.jpg",
+            "width": 1600,
+            "height": 1103
+          }
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "buildVersion": "5",
+          "date": "2026-12-31T15:54:04Z",
+          "localizedDescription": "Первая версия Portic.\n\n- Каталог, поиск, загрузки с паузой и продолжением.\n- Игры запускаются внутри приложения и без интернета.\n- Сохранения у каждой игры свои и не теряются при обновлении.\n- В каталоге 2048, BreakLock и Radius Raid.",
+          "downloadURL": "https://github.com/yakomsov-wq/Portic/releases/download/v0.1.0/Portic.ipa",
+          "size": 919981,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
